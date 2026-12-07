@@ -47,7 +47,6 @@ defmodule NervesContainersRpi5.MixProject do
       artifact_sites: [
         {:github_releases, "#{@github_organization}/#{@app}"}
       ],
-      artifact_checksum: true,
       build_runner_opts: build_runner_opts(),
       platform: Nerves.System.BR,
       platform_config: [
@@ -130,7 +129,6 @@ defmodule NervesContainersRpi5.MixProject do
   defp package_files do
     [
       "CHANGELOG.md",
-      "checksum.exs",
       "LICENSES/*",
       "README.md",
       "REUSE.toml",
