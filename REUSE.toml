@@ -1,16 +1,12 @@
+# SPDX-FileCopyrightText: None
+#
+# SPDX-License-Identifier: CC0-1.0
 version = 1
 
 [[annotations]]
 path = [
- ".formatter.exs",
- ".github/CODEOWNERS",
- ".github/workflows/ci.yml",
- ".gitignore",
- "CHANGELOG.md",
  "nerves_defconfig",
  "NOTICE",
- "REUSE.toml",
- "mix.exs",
  "mix.lock",
  "VERSION"
 ]
@@ -18,21 +14,13 @@ precedence = "aggregate"
 SPDX-FileCopyrightText = "None"
 SPDX-License-Identifier = "CC0-1.0"
 
-[[annotations]]
-path = [
- "README.md"
-]
-precedence = "aggregate"
-SPDX-FileCopyrightText = "2023 Frank Hunleth"
-SPDX-License-Identifier = "CC-BY-4.0"
-
 # Buildroot derived or related files
 # NOTE: packages here proactively have copyright assigned to the Buildroot
-# developers to avoid worrying up copyright assignment when upstreaming.
+# developers to avoid worrying about copyright assignment when upstreaming.
 [[annotations]]
 path = [
  "Config.in",
- "packages/**",
+ "package/**",
  "external.mk",
  "post-build.sh",
  "post-createfs.sh"
@@ -44,9 +32,8 @@ SPDX-License-Identifier = "GPL-2.0-or-later"
 # Linux kernel derived or related files
 [[annotations]]
 path = [
- "linux/*",
- "linux-6.12.defconfig",
- "ramoops.dts"
+ "linux.fragment",
+ "ramoops-pi5-overlay.dts"
 ]
 precedence = "override"
 SPDX-FileCopyrightText = "Various"
@@ -57,6 +44,7 @@ SPDX-License-Identifier = "GPL-2.0-only"
 path = [
  "fwup-ops.conf",
  "fwup.conf",
+ "fwup.conf.eex",
  "fwup_include/*"
 ]
 precedence = "aggregate"
@@ -67,7 +55,8 @@ SPDX-License-Identifier = "CC0-1.0"
 [[annotations]]
 path = [
  "busybox.fragment",
- "cmdline.txt",
+ "cmdline-a.txt",
+ "cmdline-b.txt",
  "config.txt",
  "rootfs_overlay/etc/boardid.config",
  "rootfs_overlay/etc/erlinit.config",
