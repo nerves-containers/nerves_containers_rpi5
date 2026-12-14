@@ -5,19 +5,21 @@
 
 # Changelog
 
-This project does NOT follow semantic versioning. The version increases as
-follows:
+This system has its own version numbers. When upstream releases a new version, this system bumps the same part of its version: major, minor or patch. Kernel updates and our own changes bump the patch version.
 
-1. Major version updates are breaking updates to the build infrastructure.
-   These should be very rare.
-2. Minor version updates are made for every major Buildroot release. This
-   may also include Erlang/OTP and Linux kernel updates. These are made four
-   times a year shortly after the Buildroot releases.
-3. Patch version updates are made for Buildroot minor releases, Erlang/OTP
-   releases, and Linux kernel updates. They're also made to fix bugs and add
-   features to the build infrastructure.
+Before v3.0.0, this system used the version numbers of nerves_system_rpi5. Their sections keep upstream's notes and are named after it, for example `nerves_system_rpi5 v1.0.0`.
 
-## v2.2.5
+## v3.0.0
+
+Based on [nerves_system_rpi5 v2.2.5](https://github.com/nerves-project/nerves_system_rpi5/releases/tag/v2.2.5). See its section below.
+
+* Changes
+  * Support Nerves 2.
+  * Enable the kernel options for legacy iptables and cgroup v1. Newer kernels make them opt-in, and balena-engine needs them.
+  * CI boots the system in QEMU and runs a container.
+  * The upgrade from 1.x changes the partition layout and can't be reverted. The application data partition stays in place. Applications must call `Nerves.Runtime.validate_firmware/0` after the upgrade. Test the upgrade on a device before rolling it out.
+
+## nerves_system_rpi5 v2.2.5
 
 This is a Linux kernel security release. It fixes CVE-2026-98232.
 
@@ -25,14 +27,14 @@ This is a Linux kernel security release. It fixes CVE-2026-98232.
   * Linux 6.18.65 (Raspberry Pi kernel)
   * rpi-firmware updated to the build that matches Linux 6.18.65
 
-## v2.2.4
+## nerves_system_rpi5 v2.2.4
 
 This is an Erlang security and bug fix release.
 
 * Package updates
   * [nerves_system_br 1.35.5](https://github.com/nerves-project/nerves_system_br/releases/tag/v1.35.5)
 
-## v2.2.3
+## nerves_system_rpi5 v2.2.3
 
 This is a security and bug fix release.
 
@@ -41,7 +43,7 @@ This is a security and bug fix release.
   * [Buildroot 2026.08.2](https://lore.kernel.org/buildroot/buildroot-2026.08.2-announce-1794940330@buildroot.org/T/)
   * [fwup 1.17.2](https://github.com/fwup-home/fwup/releases/tag/v1.17.2)
 
-## v2.2.2
+## nerves_system_rpi5 v2.2.2
 
 * Changes
   * Use Nerves 2 to create official system artifacts. Generated artifacts work
@@ -53,7 +55,7 @@ This is a security and bug fix release.
 * Updated dependencies
   * Linux 6.18.50
 
-## v2.2.1
+## nerves_system_rpi5 v2.2.1
 
 This is a security and bug fix release.
 
@@ -61,7 +63,7 @@ This is a security and bug fix release.
   * [nerves_system_br 1.35.3](https://github.com/nerves-project/nerves_system_br/releases/tag/v1.35.3)
   * [Buildroot 2026.08.1](https://lore.kernel.org/buildroot/buildroot-2026.08.1-announce-1792682049@buildroot.org/T/)
 
-## v2.2.0
+## nerves_system_rpi5 v2.2.0
 
 This is a major Buildroot update with security and feature updates throughout.
 
@@ -73,7 +75,7 @@ but your system might use something not tested by the officially supported ones.
   * [Buildroot 2026.08](https://lore.kernel.org/buildroot/878q5hf0yd.fsf@dell.be.48ers.dk/T/)
   * [Erlang/OTP 29.1.2](https://erlang.org/download/OTP-29.1.2.README.md)
 
-## v2.1.2
+## nerves_system_rpi5 v2.1.2
 
 This is a security and bug fix release.
 
@@ -83,7 +85,7 @@ This is a security and bug fix release.
 * Package updates
   * [nerves_system_br 1.34.4](https://github.com/nerves-project/nerves_system_br/releases/tag/v1.34.4)
 
-## v2.1.1
+## nerves_system_rpi5 v2.1.1
 
 This is a security and bug fix release.
 
@@ -93,7 +95,7 @@ This is a security and bug fix release.
 * Package updates
   * [nerves_system_br 1.34.1](https://github.com/nerves-project/nerves_system_br/releases/tag/v1.34.1)
 
-## v2.1.0
+## nerves_system_rpi5 v2.1.0
 
 This is a major update with security and feature updates throughout.
 
@@ -109,7 +111,7 @@ This is a major update with security and feature updates throughout.
   * linux 6.18.33 (Raspberry Pi 1.20260521 tag)
   * [Buildroot 2026.05](https://lore.kernel.org/buildroot/87fr2wpxhj.fsf@dell.be.48ers.dk/T/)
 
-## v2.0.4
+## nerves_system_rpi5 v2.0.4
 
 This is a security and bug fix release.
 
@@ -117,7 +119,7 @@ This is a security and bug fix release.
   * [nerves_system_br 1.33.9](https://github.com/nerves-project/nerves_system_br/releases/tag/v1.33.9)
     * [Erlang/OTP 28.5.0.1](https://erlang.org/download/OTP-28.5.0.1.README.md)
 
-## v2.0.3
+## nerves_system_rpi5 v2.0.3
 
 This is a security and bug fix release.
 
@@ -128,7 +130,7 @@ This is a security and bug fix release.
   * [nerves_system_br 1.33.7](https://github.com/nerves-project/nerves_system_br/releases/tag/v1.33.7)
     * [Erlang/OTP 28.5](https://erlang.org/download/OTP-28.5.README.md)
     * [fwup 1.16.0](https://github.com/fwup-home/fwup/releases/tag/v1.16.0)
-## v2.0.2
+## nerves_system_rpi5 v2.0.2
 
 This is a security update.
 
@@ -136,7 +138,7 @@ This is a security update.
   * [nerves_system_br 1.33.5](https://github.com/nerves-project/nerves_system_br/releases/tag/v1.33.5)
     * [Erlang/OTP 28.4.2](https://erlang.org/download/OTP-28.4.2.README.md)
     * [Buildroot 2025.11.3](https://lore.kernel.org/buildroot/124c21a6-5810-495e-8b85-f3db41afa1a9@rnout.be/T/)
-## v2.0.1
+## nerves_system_rpi5 v2.0.1
 
 This is a security update.
 
@@ -145,7 +147,7 @@ This is a security update.
     * [Erlang/OTP 28.4.1](https://erlang.org/download/OTP-28.4.1.README.md)
     * [Buildroot 2025.11.2](https://lore.kernel.org/buildroot/de9c890a-760a-4e6d-86b8-f8e5000a07ff@rnout.be/T/)
 
-## v2.0.0
+## nerves_system_rpi5 v2.0.0
 
 This is a major update of `nerves_system_rpi5` that changes the MicroSD/eMMC
 layout in order to support automatic rollback of non-working firmware updates.
@@ -171,7 +173,7 @@ Raspberry Pi systems.
     * [Erlang/OTP 28.3.1](https://erlang.org/download/OTP-28.3.1.README.md)
     * [Buildroot 2025.11.1](https://lore.kernel.org/buildroot/f6496994-b279-46f4-b554-7dbe2df92782@rnout.be/T/)
 
-## v0.8.0
+## nerves_system_rpi5 v0.8.0
 
 This is a major Buildroot and Linux update. It should be seamless for most
 0.7.0 users.
@@ -194,7 +196,7 @@ This is a major Buildroot and Linux update. It should be seamless for most
     * [nerves_heart 2.5.0](https://github.com/nerves-project/nerves_heart/releases/tag/v2.5.0)
     * [boardid 1.15.0](https://github.com/nerves-project/boardid/releases/tag/v1.15.0)
 
-## v0.7.0
+## nerves_system_rpi5 v0.7.0
 
 This is a major Erlang and Buildroot update. This updates from Erlang/OTP 27 to
 Erlang/OTP 28.
@@ -210,12 +212,12 @@ Erlang/OTP 28.
   * [Erlang/OTP 28.1.1](https://erlang.org/download/OTP-28.1.1.README.md)
   * [Buildroot 2025.05.2](https://lore.kernel.org/buildroot/7bed9b2e-a9d3-476b-84d6-61134e2f726f@rnout.be/T/)
 
-## v0.6.4
+## nerves_system_rpi5 v0.6.4
 
 * Package updates
   * Hailo RT 4.22.0
 
-## v0.6.3
+## nerves_system_rpi5 v0.6.3
 
 This is an important security/bug fix that addresses Erlang CVEs for the ssh
 module (see Erlang release notes) and fixes issues preventing the Raspberry Pi
@@ -234,7 +236,7 @@ camera from being used.
     land drivers better with upstream)
   * [Buildroot 2025.02.6](https://lore.kernel.org/buildroot/b051d400-debc-4269-975a-b2992eed8d61@rnout.be/T/)
 
-## v0.6.2
+## nerves_system_rpi5 v0.6.2
 
 This is a security/bug fix release.
 
@@ -245,7 +247,7 @@ This is a security/bug fix release.
   * [Erlang/OTP 27.3.4.2](https://erlang.org/download/OTP-27.3.4.2.README.md)
   * [fwup 1.13.2](https://github.com/fwup-home/fwup/releases/tag/v1.13.2)
 
-## v0.6.1
+## nerves_system_rpi5 v0.6.1
 
 This is a security/bug fix release that also includes Hailo AI support. Hailo
 support is currently experimental and won't be loaded if you don't have it.
@@ -259,7 +261,7 @@ support is currently experimental and won't be loaded if you don't have it.
   * [erlinit 1.14.3](https://github.com/nerves-project/erlinit/releases/tag/v1.14.3)
   * [fwup 1.13.0](https://github.com/fwup-home/fwup/releases/tag/v1.13.0)
 
-## v0.6.0
+## nerves_system_rpi5 v0.6.0
 
 This is a major Buildroot update.
 
@@ -273,7 +275,7 @@ for additional information if you've forked this system.
 * Updated dependencies
   * [Buildroot 2025.02.1](https://lore.kernel.org/buildroot/60b8483c-b717-41ce-a406-bceb71c3a089@rnout.be/T/)
 
-## v0.5.1
+## nerves_system_rpi5 v0.5.1
 
 This is a security/bug fix update.
 
@@ -281,7 +283,7 @@ This is a security/bug fix update.
   * [Erlang/OTP 27.3.3](https://erlang.org/download/OTP-27.3.3.README)
   * [nerves_system_br v1.30.1](https://github.com/nerves-project/nerves_system_br/releases/tag/v1.30.1)
 
-## v0.5.0
+## nerves_system_rpi5 v0.5.0
 
 This is a major Buildroot update.
 
@@ -301,7 +303,7 @@ for upgrade instructions if you've forked this system.
   * rpi-libcamera v0.3.2+rpt20241119
   * rpi-distro-firmware-nonfree 1:20230625-2+rpt3
 
-## v0.4.1
+## nerves_system_rpi5 v0.4.1
 
 This is a security/bug fix update.
 
@@ -318,7 +320,7 @@ This is a security/bug fix update.
   * Linux 6.6.64 with the Raspberry Pi and PREEMPT_RT patches
   * [fwup v1.12.0](https://github.com/fwup-home/fwup/releases/tag/v1.12.0)
 
-## v0.4.0
+## nerves_system_rpi5 v0.4.0
 
 This is a major Erlang and Buildroot update.
 
@@ -338,7 +340,7 @@ for upgrade instructions if you've forked this system.
   * [Buildroot 2024.08.2](https://lore.kernel.org/buildroot/871pzex7gn.fsf@dell.be.48ers.dk/T/)
   * Linux 6.6.51 (Raspberry Pi stable_20241008 release)
 
-## v0.3.1
+## nerves_system_rpi5 v0.3.1
 
 This is a security/bug fix update.
 
@@ -351,7 +353,7 @@ This is a security/bug fix update.
   * [Buildroot 2024.05.2](https://lore.kernel.org/buildroot/87zfpfh147.fsf@dell.be.48ers.dk/T/)
   * [Erlang/OTP 27.0.1](https://erlang.org/download/OTP-27.0.1.README)
 
-## v0.3.0
+## nerves_system_rpi5 v0.3.0
 
 This is a major Erlang and Buildroot.
 
@@ -374,7 +376,7 @@ for upgrade instructions if you've forked this system.
   * [Buildroot 2024.05](https://lore.kernel.org/buildroot/87bk46tjk2.fsf@dell.be.48ers.dk/T/)
   * [Erlang/OTP 27.0](https://erlang.org/download/OTP-27.0.README)
 
-## v0.2.1
+## nerves_system_rpi5 v0.2.1
 
 This is a security/bug fix update.
 
@@ -385,7 +387,7 @@ This is a security/bug fix update.
   * [Erlang/OTP 26.2.5](https://erlang.org/download/OTP-26.2.5.README)
   * [Buildroot 2024.02.1](https://lore.kernel.org/buildroot/87jzlp9u5e.fsf@48ers.dk/T/)
 
-## v0.2.0
+## nerves_system_rpi5 v0.2.0
 
 This is a major Buildroot update.
 
@@ -405,7 +407,7 @@ for upgrade instructions if you've forked this system.
   * [Buildroot 2024.02](https://lore.kernel.org/buildroot/87msrczp4z.fsf@48ers.dk/)
   * [Erlang/OTP 26.2.3](https://erlang.org/download/OTP-26.2.3.README)
 
-## v0.1.0
+## nerves_system_rpi5 v0.1.0
 
 This is a major Buildroot update.
 
@@ -420,7 +422,7 @@ for upgrade instructions if you've forked this system.
   * [nerves_system_br v1.26.1](https://github.com/nerves-project/nerves_system_br/releases/tag/v1.26.1)
   * [Buildroot 2023.11.1](https://lore.kernel.org/buildroot/87cyu2k2gu.fsf@48ers.dk/T/)
 
-## v0.0.2
+## nerves_system_rpi5 v0.0.2
 
 This is a security/bug fix update.
 
@@ -428,7 +430,7 @@ This is a security/bug fix update.
   * [Erlang/OTP 26.2.1](https://erlang.org/download/OTP-26.2.1.README)
   * [nerves_heart 2.3.0](https://github.com/nerves-project/nerves_heart/releases/tag/v2.3.0)
 
-## v0.0.1
+## nerves_system_rpi5 v0.0.1
 
 This is an initial release to make it easier for more people to test Nerves on
 the Raspberry Pi 5. Future releases may be incompatible and this one might have
